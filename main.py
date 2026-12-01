@@ -125,8 +125,18 @@ def main():
   if g.get('status')=='done':return
   if g.get('status')!='your_move':continue
   while g.get('status')=='your_move':
-   p=g['position'];b=p[:32];s=p[33];l=g.get('legal_moves')or[]
-   m=[pm(x)for x in l]or None;v=ch(b,s,m)
+   p=g.get('position')or'';l=g.get('legal_moves')or[]
+   if len(p)<34 or not l:
+    try:g=po('/resign',{'game':g['game']})
+    except Exception:g=po('/game',{})
+    break
+   b=p[:32];s=p[33]
+   try:v=ch(b,s,[pm(x)for x in l])
+   except Exception:
+    try:g=po('/resign',{'game':g['game']})
+    except Exception:g=po('/game',{})
+    break
+   if v not in l:v=l[0]
    try:g=po('/move',{'game':g['game'],'move':v})
    except Exception:g=po('/game',{})
 if __name__=='__main__':main()
