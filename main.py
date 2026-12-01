@@ -132,10 +132,7 @@ def main():
     break
    b=p[:32];s=p[33]
    try:v=ch(b,s,[pm(x)for x in l])
-   except Exception:
-    try:g=po('/resign',{'game':g['game']})
-    except Exception:g=po('/game',{})
-    break
+   except Exception:v=l[0]
    if v not in l:v=l[0]
    try:g=po('/move',{'game':g['game'],'move':v})
    except Exception:g=po('/game',{})
